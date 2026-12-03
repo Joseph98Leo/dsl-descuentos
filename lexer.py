@@ -137,11 +137,42 @@ def resaltar(texto: str):
     return lineas
 
 
+# Expresión regular de cada token en dos notaciones (formato del cuadro de análisis léxico):
+#   regex     → notación de expresiones regulares (la que usa el analizador)
+#   lenguaje  → conjuntos (alfabetos) sobre los que se define el token
+#   conjunto  → expresión regular escrita con esos conjuntos (notación del informe)
+D = "D = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9}"
+L = "L = {a, b, …, z, A, B, …, Z}"
+NOTACIONES = {
+    "T_SI":         ("SI",                        "Σ = {S, I}",                                "SI"),
+    "T_SINO":       ("SINO",                      "Σ = {S, I, N, O}",                          "SINO"),
+    "T_ENTONCES":   ("ENTONCES",                  "Σ = {E, N, T, O, C, S}",                    "ENTONCES"),
+    "T_APLICAR":    ("APLICAR",                   "Σ = {A, P, L, I, C, R}",                    "APLICAR"),
+    "T_DESCUENTO":  ("DESCUENTO",                 "Σ = {D, E, S, C, U, N, T, O}",              "DESCUENTO"),
+    "T_AND":        ("Y",                         "Σ = {Y}",                                   "Y"),
+    "T_OR":         ("O",                         "Σ = {O}",                                   "O"),
+    "T_NOT":        ("NO",                        "Σ = {N, O}",                                "NO"),
+    "T_OBJETO":     ("CLIENTE|COMPRA",            "Σ = {C, L, I, E, N, T, O, M, P, R, A}",     "(CLIENTE | COMPRA)"),
+    "T_TIEMPO":     ("TIEMPO",                    "Σ = {T, I, E, M, P, O}",                    "TIEMPO"),
+    "T_ID":         ("[A-Za-z_][A-Za-z0-9_]*",    f"{L}; {D}",                                 "(L | _)(L | D | _)*"),
+    "T_NUM":        ("[0-9]+",                    D,                                           "D+"),
+    "T_PORCENTAJE": ("[0-9]+%",                   f"{D}; Σ = {{%}}",                           "D+%"),
+    "T_RELOP":      (">=|<=|==|!=|=|>|<",         "Σ = {=, !, >, <}",                          "= | == | != | >(=)? | <(=)?"),
+    "T_PUNTO":      (r"\.",                       "Σ = {.}",                                   "."),
+    "T_PARI":       (r"\(",                       "Σ = {(}",                                   "("),
+    "T_PARD":       (r"\)",                       "Σ = {)}",                                   ")"),
+    "T_ERROR":      ("—",                         "Carácter fuera del alfabeto",               "—"),
+}
+
+
 def resumen(tokens):
-    """Agrupa los lexemas distintos reconocidos por cada token."""
+    """Agrupa los lexemas distintos reconocidos por cada token, con su expresión regular
+    en notación regex y en notación por conjuntos."""
     agrupado = {}
     for t in tokens:
-        entrada = agrupado.setdefault(t.token, {"categoria": t.categoria, "lexemas": [], "total": 0})
+        regex, lenguaje, conjunto = NOTACIONES[t.token]
+        entrada = agrupado.setdefault(t.token, {"categoria": t.categoria, "lexemas": [], "total": 0,
+                                                "regex": regex, "lenguaje": lenguaje, "conjunto": conjunto})
         entrada["total"] += 1
         if t.lexema not in entrada["lexemas"]:
             entrada["lexemas"].append(t.lexema)

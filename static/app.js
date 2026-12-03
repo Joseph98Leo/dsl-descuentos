@@ -340,12 +340,19 @@
       ]));
     });
 
+    // Cuadro de análisis léxico: un renglón por token (agrupador) con sus lexemas y su ER en dos notaciones.
     var ts = vaciar($("tabla-resumen"));
     lx.resumen.forEach(function (fila) {
       var info = fila[1];
       var lxs = el("td", { "class": "lexemas" });
       info.lexemas.forEach(function (l) { lxs.appendChild(el("span", null, l)); });
-      ts.appendChild(el("tr", null, [el("td", null, chip(fila[0], info.categoria)), lxs, el("td", { "class": "num" }, info.total)]));
+      ts.appendChild(el("tr", null, [
+        el("td", null, chip(fila[0], info.categoria)),
+        lxs,
+        el("td", { "class": "er" }, info.regex),
+        el("td", { "class": "lenguaje" }, info.lenguaje.split("; ").map(function (c, i) { return i ? [el("br"), c] : [c]; }).flat()),
+        el("td", { "class": "er" }, info.conjunto)
+      ]));
     });
   }
 
