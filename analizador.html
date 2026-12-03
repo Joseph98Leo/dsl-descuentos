@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..600,0..100;1,9..144,300..600,0..100&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="static/estilos.css?v=2">
+  <link rel="stylesheet" href="static/estilos.css?v=5">
   <link rel="icon" href="static/icono.svg" type="image/svg+xml">
   <!-- viz.js: dibuja en el navegador los grafos DOT que genera el código Python (autómatas y árboles). -->
   <script src="https://cdn.jsdelivr.net/npm/@viz-js/viz@3.4.0/lib/viz-standalone.js" defer></script>
@@ -169,27 +169,37 @@
           <p class="balance" id="balance-lexico"></p>
           <ul class="leyenda" id="leyenda"></ul>
           <pre class="fuente" id="fuente"></pre>
-          <div class="tablas">
-            <div>
-              <h3>Tabla de tokens</h3>
-              <p class="nota">Cada lexema en el orden en que lo leyó el analizador.</p>
-              <div class="marco-tabla alto">
-                <table>
-                  <thead><tr><th scope="col">#</th><th scope="col">Lexema</th><th scope="col">Token</th><th scope="col">Línea</th><th scope="col">Col.</th></tr></thead>
-                  <tbody id="tabla-tokens"></tbody>
-                </table>
-              </div>
-            </div>
-            <div>
-              <h3>Lexemas agrupados por token</h3>
-              <p class="nota">Lexemas distintos reconocidos para cada token.</p>
-              <div class="marco-tabla">
-                <table>
-                  <thead><tr><th scope="col">Token</th><th scope="col">Lexemas</th><th scope="col">Veces</th></tr></thead>
-                  <tbody id="tabla-resumen"></tbody>
-                </table>
-              </div>
-            </div>
+
+          <h3>Análisis léxico: tokens agrupados</h3>
+          <p class="nota">Cada token del código analizado, con los lexemas que agrupa y su expresión regular en notación regex y en notación por conjuntos.</p>
+          <div class="marco-tabla">
+            <table class="tabla-agrupada">
+              <thead>
+                <tr>
+                  <th scope="col" rowspan="3">Token (Agrupador)</th>
+                  <th scope="col" rowspan="3">Lexemas</th>
+                  <th scope="colgroup" colspan="3">Expresiones regulares</th>
+                </tr>
+                <tr>
+                  <th scope="col" rowspan="2">Notación Regex</th>
+                  <th scope="colgroup" colspan="2">Notación por conjuntos</th>
+                </tr>
+                <tr>
+                  <th scope="col">Lenguaje</th>
+                  <th scope="col">Notación por conjuntos</th>
+                </tr>
+              </thead>
+              <tbody id="tabla-resumen"></tbody>
+            </table>
+          </div>
+
+          <h3>Tabla de tokens</h3>
+          <p class="nota">Cada lexema en el orden en que lo leyó el analizador.</p>
+          <div class="marco-tabla alto">
+            <table>
+              <thead><tr><th scope="col">#</th><th scope="col">Lexema</th><th scope="col">Token</th><th scope="col">Línea</th><th scope="col">Col.</th></tr></thead>
+              <tbody id="tabla-tokens"></tbody>
+            </table>
           </div>
         </div>
 
@@ -292,6 +302,6 @@ ACCION         → T_APLICAR T_DESCUENTO T_PARI T_PORCENTAJE T_PARD</pre>
   </div>
 </footer>
 
-<script src="static/app.js?v=4"></script>
+<script src="static/app.js?v=5"></script>
 </body>
 </html>

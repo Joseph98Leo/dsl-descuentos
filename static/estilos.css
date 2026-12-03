@@ -750,3 +750,19 @@ td.er { font-family: var(--f-codigo); white-space: nowrap; }
 
 /* Estados de regla en una sola línea */
 td > b { white-space: nowrap; }
+
+/* Cuadro de análisis léxico (tokens agrupados): encabezado agrupado como en el formato del curso */
+.tabla-agrupada thead th {
+  position: static;
+  text-align: center;
+  vertical-align: middle;
+  white-space: normal;
+  background: oklch(93% 0.04 145);
+  color: var(--tinta);
+  border: 1px solid oklch(80% 0.05 145);
+}
+.tabla-agrupada tbody td { border-left: 1px solid var(--regla); }
+.tabla-agrupada tbody td:first-child { border-left: 0; }
+.tabla-agrupada td.er { white-space: normal; overflow-wrap: anywhere; }
+.tabla-agrupada td.lenguaje { font-family: var(--f-codigo); font-size: 0.8125rem; }
+#panel-lexico .marco-tabla { margin-bottom: 0.5rem; }
