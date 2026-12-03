@@ -86,6 +86,12 @@ El analizador generado ya está en `generado/`, así que para ejecutar la app **
 ## Publicación
 
 - **GitHub Pages** (sin servidor): `index.html` es el "Hola Mundo" y `analizador.html` el compilador. Como Pages no ejecuta Flask, la página carga **Pyodide** (Python en WebAssembly), instala el runtime de ANTLR y ejecuta en el navegador **los mismos módulos `.py`**. Si encuentra la API de Flask, la usa en su lugar.
+
+### Constructor de promociones (prototipo para el área comercial)
+
+`constructor.html` es una interfaz sin código para Marketing u otras áreas: cada promoción se arma con listas desplegables (objeto, atributo, operador y valor del dominio), un periodo opcional y el porcentaje de descuento. Por debajo, la página **genera la regla en el DSL**, la compila con **el mismo compilador** (Flask o Pyodide) junto con el resto de la campaña y traduce el resultado a mensajes simples: «Lista para activarse», «En conflicto» (con el ejemplo de transacción y el descuento acumulado) o «Con error». El panel «Qué pasa por debajo» muestra el DSL generado, las fases, las colisiones y el objeto JSON, y un botón abre esas reglas en el compilador completo.
+
+El formulario respeta las reglas del lenguaje: atributos categóricos solo con `=` y `!=` y valores del dominio; numéricos con enteros sin signo (`T_NUM = D+`); descuento entero de 0 a 100 (`T_PORCENTAJE = D+%`); periodos `TIEMPO(…)` o `NO TIEMPO(…)`. Las contradicciones, rangos y colisiones los detecta el analizador semántico.
 - **Render** (app Flask): `render.yaml` ya está configurado (`gunicorn app:app`).
 
 ## Estructura
@@ -93,6 +99,7 @@ El analizador generado ya está en `generado/`, así que para ejecutar la app **
 ```
 ├── index.html                 Hola Mundo (Etapa 1)
 ├── analizador.html            Interfaz del compilador (Flask y GitHub Pages)
+├── constructor.html           Constructor de promociones para el área comercial (prototipo)
 ├── app.py                     Aplicación Flask y API
 ├── lexer.py                   Etapa 1 · analizador léxico
 ├── automatas.py               Etapa 2 · ER → AFND → AFD → AFD mínimo

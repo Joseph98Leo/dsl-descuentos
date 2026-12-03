@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Constructor de Promociones</title>
+  <meta name="description" content="Prototipo de interfaz para el área comercial: arma promociones con formularios, sin escribir código. Por debajo, el compilador DSL genera, valida y detecta colisiones entre las reglas.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..600,0..100;1,9..144,300..600,0..100&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="static/estilos.css?v=6">
+  <link rel="icon" href="static/icono.svg" type="image/svg+xml">
+</head>
+<body>
+
+<header class="cabecera">
+  <div class="contenedor">
+    <a class="marca" href="./">
+      <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="6" cy="6" r="3.2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="16" cy="16" r="3.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M18 3 4 19" stroke="oklch(47% 0.13 35)" stroke-width="1.8" stroke-linecap="round"/></svg>
+      DSL Descuentos <span>· Constructor de promociones</span>
+    </a>
+    <nav class="nav" aria-label="Secciones">
+      <a href="#nueva">Nueva promoción</a>
+      <a href="#campana">Campaña</a>
+      <a href="#debajo">Qué pasa por debajo</a>
+      <a href="analizador.html">Compilador completo</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="portada portada-compacta">
+    <div class="contenedor">
+      <p class="etiqueta-seccion">Prototipo para el área comercial</p>
+      <h1>Arma tus promociones <em>sin escribir código</em>.</h1>
+      <p class="bajada">Elige las condiciones en el formulario y guarda la promoción. Por debajo, la página escribe la regla en el lenguaje del compilador, la analiza y te avisa con un mensaje claro si tiene un error o si choca con otra promoción.</p>
+    </div>
+  </section>
+
+  <section class="seccion" id="nueva">
+    <div class="contenedor">
+      <div class="constructor">
+        <form class="tarjeta" id="formulario" novalidate>
+          <h2 class="titulo-tarjeta" id="titulo-formulario">Nueva promoción</h2>
+
+          <label class="campo">
+            <span>Nombre de la promoción</span>
+            <input class="entrada" id="nombre" type="text" maxlength="60" placeholder="Ej.: VIP de Navidad" autocomplete="off">
+          </label>
+
+          <fieldset class="grupo">
+            <legend>¿A quién y a qué compras se aplica?</legend>
+            <div class="combinacion">
+              <span>Se deben cumplir</span>
+              <select class="selector" id="combinacion" aria-label="Cómo combinar las condiciones">
+                <option value="Y">todas las condiciones</option>
+                <option value="O">al menos una condición</option>
+              </select>
+            </div>
+            <div id="condiciones"></div>
+            <button class="boton" type="button" id="agregar-condicion">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg>
+              Agregar condición
+            </button>
+          </fieldset>
+
+          <fieldset class="grupo">
+            <legend>¿Cuándo aplica?</legend>
+            <div class="fila-periodo">
+              <select class="selector" id="modo-periodo" aria-label="Periodo">
+                <option value="">Siempre</option>
+                <option value="solo">Solo durante</option>
+                <option value="excepto">Excepto durante</option>
+              </select>
+              <select class="selector" id="periodo" aria-label="Campaña o periodo" disabled></select>
+            </div>
+          </fieldset>
+
+          <fieldset class="grupo">
+            <legend>Descuento</legend>
+            <label class="campo campo-descuento">
+              <input class="entrada" id="descuento" type="number" min="0" max="100" step="1" value="10" inputmode="numeric" aria-label="Porcentaje de descuento">
+              <span>%</span>
+            </label>
+          </fieldset>
+
+          <p class="lectura" id="lectura" aria-live="polite"></p>
+          <div class="aviso" role="alert" id="aviso-formulario" hidden></div>
+
+          <div class="acciones-formulario">
+            <button class="boton" type="button" id="cancelar" hidden>Cancelar edición</button>
+            <button class="boton boton-primario" type="submit" id="guardar" disabled>
+              <span id="texto-guardar">Cargando el compilador…</span>
+            </button>
+          </div>
+        </form>
+
+        <div class="tarjeta" id="campana">
+          <div class="cabeza-campana">
+            <h2 class="titulo-tarjeta">Promociones de la campaña</h2>
+            <div class="acciones-campana">
+              <button class="boton" type="button" id="cargar-ejemplo">Cargar campaña de ejemplo</button>
+              <button class="boton" type="button" id="vaciar">Vaciar</button>
+            </div>
+          </div>
+          <p class="estado-campana" id="estado-campana" aria-live="polite"></p>
+          <ol class="lista-promociones" id="lista-promociones"></ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion" id="debajo">
+    <div class="contenedor">
+      <details class="debajo" id="detalle-debajo">
+        <summary>
+          <span class="titulo-seccion">Qué pasa por debajo</span>
+          <span class="ayuda">El área comercial no ve esto: es el trabajo del compilador.</span>
+        </summary>
+        <div class="debajo-contenido">
+          <h3>1. Reglas generadas en el lenguaje DSL</h3>
+          <p class="nota">Cada promoción del formulario se convierte en una regla <code>SI … ENTONCES APLICAR DESCUENTO(…)</code>. El nombre va como comentario.</p>
+          <pre class="fuente fuente-dsl" id="dsl-generado"></pre>
+
+          <h3>2. Fases del compilador</h3>
+          <ol class="tuberia" id="tuberia"></ol>
+
+          <h3>3. Colisiones detectadas</h3>
+          <div id="colisiones-tecnicas"></div>
+
+          <h3>4. Objeto JSON para el motor de reglas</h3>
+          <pre class="json" id="json-generado"></pre>
+
+          <div class="barra-json">
+            <button class="boton boton-primario" type="button" id="abrir-compilador">Abrir estas reglas en el compilador completo</button>
+            <span class="ayuda">Muestra tokens, autómatas, árbol de derivación y todas las fases.</span>
+          </div>
+        </div>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer class="pie">
+  <div class="contenedor">
+    <p>Trabajo final de Compiladores · Facultad de Ingeniería e Inteligencia Artificial · USIL, Lima 2026-2</p>
+    <p id="pie-motor">Prototipo del constructor visual de reglas</p>
+  </div>
+</footer>
+
+<script src="static/constructor.js?v=6"></script>
+</body>
+</html>

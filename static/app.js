@@ -162,11 +162,16 @@
       pintarDominio(motor.catalogo.dominio);
       pintarLeyenda();
       $("pie-motor").textContent = "Motor: " + motor.nombre;
-      await cargarEjemplo(EJEMPLOS[0].archivo);
+      // Reglas enviadas desde el constructor de promociones (si las hay).
+      var desdeConstructor = null;
+      try { desdeConstructor = sessionStorage.getItem("dsl-desde-constructor"); sessionStorage.removeItem("dsl-desde-constructor"); } catch (e) { /* sin almacenamiento */ }
+      if (desdeConstructor) { codigo.value = desdeConstructor; nombre.textContent = "campana_constructor.dsl"; }
+      else await cargarEjemplo(EJEMPLOS[0].archivo);
       boton.disabled = false;
       textoBoton.textContent = "Compilar reglas";
       estado.innerHTML = "<kbd>Ctrl</kbd> + <kbd>Enter</kbd> para compilar";
       motor.automatas().then(pintarAutomatas);
+      if (desdeConstructor) compilarTexto();
     } catch (e) {
       console.error(e);
       textoBoton.textContent = "No disponible";
