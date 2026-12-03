@@ -3,6 +3,7 @@ Aplicación Flask del compilador DSL de reglas de descuento (USIL 2026-2).
 
 Rutas
   GET  /                 Interfaz del compilador (analizador.html)
+  GET  /constructor.html Constructor de promociones (prototipo para el área comercial)
   GET  /hola             "Hola Mundo" de la Etapa 1 (index.html)
   POST /api/compilar     Compila las reglas: {"codigo": "..."} o un archivo en el campo "archivo"
   POST /api/tokens       Solo el análisis léxico (Etapa 1)
@@ -51,6 +52,11 @@ def inicio():
 @app.get("/analizador.html")
 def analizador():
     return send_from_directory(BASE, "analizador.html")
+
+
+@app.get("/constructor.html")
+def constructor():
+    return send_from_directory(BASE, "constructor.html")
 
 
 @app.get("/hola")
