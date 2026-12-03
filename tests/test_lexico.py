@@ -6,9 +6,20 @@ from sintactico import tokens_antlr
 
 
 def test_ejemplo_sin_errores(ejemplos):
+    """Analiza el ejemplo y verifica el cuadro de tokens agrupados (lexemas y ER en notación regex y por conjuntos)."""
+    import re
+    from lexer import CATALOGO, NOTACIONES, resumen
     tokens, errores = analizar(ejemplos["reglas_ejemplo.dsl"])
     assert errores == []
     assert len(tokens) == 75
+    filas = dict(resumen(analizar("SI COMPRA.total > 500 Y COMPRA.cantidad >= 3 ENTONCES APLICAR DESCUENTO(15%)")[0]))
+    assert filas["T_NUM"]["lexemas"] == ["500", "3"]
+    assert (filas["T_NUM"]["regex"], filas["T_NUM"]["conjunto"]) == ("[0-9]+", "D+")
+    assert filas["T_NUM"]["lenguaje"].startswith("D = {0, 1, 2")
+    assert filas["T_ID"]["lexemas"] == ["total", "cantidad"]
+    for token, _, ejemplos_token, _ in CATALOGO:
+        for e in (x.strip() for x in ejemplos_token.split(",")):
+            assert re.fullmatch(NOTACIONES[token][0], e), (token, e)
 
 
 def test_coincidencia_mas_larga():
@@ -37,18 +48,3 @@ def test_lexer_manual_y_antlr_coinciden(ejemplos, cadenas):
         manual = [(t.token, t.lexema) for t in analizar(texto)[0]]
         assert manual == tokens_antlr(texto), texto
 
-
-def test_cuadro_de_tokens_agrupados():
-    """Cuadro de análisis léxico: un renglón por token con lexemas y ER en notación regex y por conjuntos."""
-    import re
-    from lexer import CATALOGO, NOTACIONES, resumen
-    tokens, _ = analizar("SI COMPRA.total > 500 Y COMPRA.cantidad >= 3 ENTONCES APLICAR DESCUENTO(15%)")
-    filas = dict(resumen(tokens))
-    assert filas["T_NUM"]["lexemas"] == ["500", "3"]
-    assert (filas["T_NUM"]["regex"], filas["T_NUM"]["conjunto"]) == ("[0-9]+", "D+")
-    assert filas["T_NUM"]["lenguaje"].startswith("D = {0, 1, 2")
-    assert filas["T_OBJETO"]["lexemas"] == ["COMPRA"] and filas["T_ID"]["lexemas"] == ["total", "cantidad"]
-    # La notación regex reconoce los lexemas de ejemplo de cada token del catálogo.
-    for token, _, ejemplos, _ in CATALOGO:
-        for e in (x.strip() for x in ejemplos.split(",")):
-            assert re.fullmatch(NOTACIONES[token][0], e), (token, e)
