@@ -334,17 +334,6 @@
       fuente.appendChild(span);
     });
 
-    var tt = vaciar($("tabla-tokens"));
-    lx.tokens.forEach(function (t, i) {
-      tt.appendChild(el("tr", null, [
-        el("td", { "class": "num" }, i + 1),
-        el("td", { "class": "lexema k-" + t.categoria }, t.lexema),
-        el("td", null, chip(t.token, t.categoria)),
-        el("td", { "class": "num" }, t.linea),
-        el("td", { "class": "num" }, t.columna)
-      ]));
-    });
-
     // Cuadro de análisis léxico: un renglón por token (agrupador) con sus lexemas y su ER en dos notaciones.
     var ts = vaciar($("tabla-resumen"));
     lx.resumen.forEach(function (fila) {
